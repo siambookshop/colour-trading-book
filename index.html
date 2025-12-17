@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Siam Book Shop - Premium Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body { font-family: 'Hind Siliguri', sans-serif; background: #0b0e11; color: white; }
+        .glass { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.05); }
+        .trading-green { color: #00E396; }
+        
+        /* Floating Animation */
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-15px); } 100% { transform: translateY(0px); } }
+        .float-book { animation: float 5s ease-in-out infinite; }
+
+        /* Chart Background */
+        .chart-bg {
+            background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.05) 1px, transparent 0);
+            background-size: 20px 20px;
+        }
+
+        /* Payment Method Active Style */
+        .method-active-bkash { border-color: #e2136e !important; background-color: rgba(226, 19, 110, 0.2); }
+        .method-active-nagad { border-color: #f6921e !important; background-color: rgba(246, 146, 30, 0.2); }
+    </style>
+</head>
+<body class="chart-bg min-h-screen overflow-x-hidden flex flex-col">
+
+    <!-- Header -->
+    <nav class="fixed w-full z-50 glass border-b border-gray-800 top-0">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-center md:justify-between items-center">
+            <div class="text-2xl font-bold tracking-tighter uppercase">Siam <span class="trading-green">Book</span> Shop</div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="pt-28 pb-10 px-4 text-center max-w-4xl mx-auto flex-grow">
+        <div class="inline-block bg-yellow-500/10 text-yellow-400 px-3 py-1 rounded-full text-xs font-bold mb-4 border border-yellow-500/20">🔥 ৯৯% উইনিং স্ট্র্যাটেজি</div>
+        
+        <h1 class="text-3xl md:text-6xl font-bold mb-4 leading-tight">কালার ট্রেডিং এ <span class="trading-green">লস রিকভার</span> করার <br>একমাত্র কার্যকরী বই</h1>
+        <p class="text-gray-400 text-sm md:text-lg mb-8 max-w-2xl mx-auto px-2">আর লস নয়! এই বইটিতে শিখানো হয়েছে কিভাবে চার্ট এনালাইসিস করে পরবর্তী কালার বের করবেন। হাজারো মানুষ এখন লাভে আছে।</p>
+
+        <!-- Book Mockup -->
+        <div class="float-book relative w-40 md:w-64 mx-auto mb-10 z-10 group">
+            <div class="absolute -inset-4 bg-green-500/20 blur-2xl rounded-full"></div>
+            <img id="heroBook" src="https://i.postimg.cc/C1fm4FZd/download-(3).jpg" 
+                 class="relative rounded-lg shadow-2xl border-2 border-gray-700 w-full aspect-[2/3] object-cover transform rotate-2 group-hover:rotate-0 transition duration-500">
+        </div>
+
+        <!-- Price Display & BUY NOW Button -->
+        <div class="mb-8">
+            <div class="flex justify-center items-end gap-3 mb-4">
+                <div class="relative">
+                    <span class="text-gray-500 text-xl font-bold line-through decoration-red-500 decoration-2">৳<span id="displayOriginalPrice">...</span></span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="text-4xl font-bold text-yellow-400 drop-shadow-lg">৳<span id="displayPrice">...</span></span>
+                    <span class="bg-red-600 text-white text-[10px] px-2 py-0.5 rounded-full font-bold animate-pulse">OFFER</span>
+                </div>
+            </div>
+
+            <button onclick="openModal()" class="w-full md:w-auto bg-gradient-to-r from-red-500 to-pink-600 text-white font-bold text-xl px-12 py-4 rounded-full shadow-lg hover:scale-105 transition active:scale-95">
+                BUY NOW
+            </button>
+            <p class="text-[10px] text-gray-500 mt-2">⚡ ইনস্ট্যান্ট ডেলিভারি (Email/WhatsApp)</p>
+        </div>
+
+        <!-- Sales Stats -->
+        <div class="grid grid-cols-3 gap-2 md:gap-4 max-w-2xl mx-auto mb-10 text-center glass p-4 rounded-xl">
+            <div>
+                <h3 class="text-xl md:text-2xl font-bold trading-green">৫০,০০০+</h3>
+                <p class="text-[10px] md:text-xs text-gray-400">টোটাল মেম্বার</p>
+            </div>
+            <div class="border-l border-gray-700">
+                <h3 class="text-xl md:text-2xl font-bold text-yellow-400">৪.৯/৫</h3>
+                <p class="text-[10px] md:text-xs text-gray-400">এভারেজ রেটিং</p>
+            </div>
+            <div class="border-l border-gray-700">
+                <h3 class="text-xl md:text-2xl font-bold text-blue-400">১৫,৪৩২+</h3>
+                <p class="text-[10px] md:text-xs text-gray-400">সফল ট্রেডার</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Review Section -->
+    <div class="max-w-3xl mx-auto px-4 py-10 w-full">
+        <div class="flex items-center justify-between mb-6">
+            <h2 class="text-xl md:text-2xl font-bold">কাস্টমার রিভিউ <span class="text-gray-500 text-sm font-normal">(15k+)</span></h2>
+            <button onclick="document.getElementById('reviewForm').scrollIntoView()" class="text-sm text-green-400 underline">রিভিউ লিখুন</button>
+        </div>
+
+        <!-- Reviews Container -->
+        <div id="reviewsList" class="space-y-4 mb-10">
+            <!-- Reviews Load via JS -->
+        </div>
+
+        <!-- User Review Form -->
+        <div id="reviewForm" class="glass p-6 rounded-xl border border-gray-700">
+            <h3 class="text-lg font-bold mb-4">আপনার মতামত দিন</h3>
+            <form id="publicReviewForm" class="space-y-3">
+                <input type="text" id="r_name" placeholder="আপনার নাম" required class="w-full bg-gray-800 border border-gray-600 p-3 rounded focus:outline-none focus:border-green-500">
+                <textarea id="r_msg" placeholder="বইটি পড়ে আপনার কেমন লাগলো?" required class="w-full bg-gray-800 border border-gray-600 p-3 rounded focus:outline-none focus:border-green-500 h-24"></textarea>
+                <div class="flex items-center gap-2">
+                    <label class="text-sm text-gray-400">রেটিং:</label>
+                    <select id="r_rating" class="bg-gray-800 border border-gray-600 p-2 rounded text-yellow-400">
+                        <option value="5">★★★★★</option>
+                        <option value="4">★★★★☆</option>
+                    </select>
+                </div>
+                <button type="submit" class="w-full bg-blue-600 py-2 rounded font-bold hover:bg-blue-700">পোস্ট করুন</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- COPYRIGHT FOOTER -->
+    <footer class="glass border-t border-gray-800 py-8 mt-auto w-full">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <p class="text-gray-400 text-sm font-semibold">
+                &copy; <script>document.write(new Date().getFullYear())</script> <span class="text-white">Siam Book Shop</span>. All Rights Reserved.
+            </p>
+            <p class="text-[10px] text-gray-600 mt-2">
+                Designed & Developed by <span class="text-gray-500 font-bold">Ghumnai Developer BD</span>
+            </p>
+        </div>
+    </footer>
+
+    <!-- ORDER MODAL -->
+    <div id="orderModal" class="fixed inset-0 bg-black/90 hidden z-50 flex items-end md:items-center justify-center p-0 md:p-4 backdrop-blur-sm transition-opacity duration-300">
+        
+        <div class="bg-[#111418] w-full max-w-sm rounded-t-2xl md:rounded-2xl border-t md:border border-gray-800 overflow-hidden relative shadow-2xl h-auto max-h-[90vh] flex flex-col animate-slide-up">
+            
+            <button onclick="closeModal()" class="absolute top-3 right-3 p-2 text-gray-500 hover:text-white z-20 bg-gray-800/50 rounded-full">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+            </button>
+
+            <!-- Step 1: Info -->
+            <div id="step1" class="p-6 overflow-y-auto">
+                <h2 class="text-lg font-bold mb-1 text-white">ধাপ ১: তথ্য দিন</h2>
+                <p class="text-xs text-gray-500 mb-5">বইটি কোথায় পাঠাবো?</p>
+                <div class="space-y-3">
+                    <input type="text" id="name" placeholder="আপনার নাম" class="w-full bg-gray-900 border border-gray-700 p-3.5 rounded-xl text-sm focus:border-green-500 outline-none transition">
+                    <input type="email" id="email" placeholder="ইমেইল (যেখানে বই যাবে)" class="w-full bg-gray-900 border border-gray-700 p-3.5 rounded-xl text-sm focus:border-green-500 outline-none transition">
+                    <input type="tel" id="phone" placeholder="WhatsApp নাম্বার" class="w-full bg-gray-900 border border-gray-700 p-3.5 rounded-xl text-sm focus:border-green-500 outline-none transition">
+                    <button onclick="goToStep2()" class="w-full bg-green-600 hover:bg-green-700 py-3.5 rounded-xl font-bold text-sm mt-2 shadow-lg shadow-green-900/20 active:scale-95 transition">পরবর্তী ধাপ ➔</button>
+                </div>
+            </div>
+
+            <!-- Step 2: Payment (IMAGES REMOVED) -->
+            <div id="step2" class="hidden p-6 overflow-y-auto">
+                <button onclick="backToStep1()" class="text-xs text-gray-500 mb-4 flex items-center gap-1 hover:text-white">⬅ পরিবর্তন করুন</button>
+                
+                <h2 class="text-lg font-bold mb-3 text-white">ধাপ ২: পেমেন্ট মেথড</h2>
+                
+                <!-- Payment Method Selector -->
+                <div class="flex gap-3 mb-4">
+                    <div id="btnBkash" onclick="selectMethod('bkash')" class="w-1/2 border border-gray-700 bg-gray-800 p-4 rounded-xl cursor-pointer flex flex-col items-center justify-center gap-2 hover:bg-gray-700 transition">
+                        <span class="text-lg font-bold text-gray-200">bKash</span>
+                    </div>
+                    <div id="btnNagad" onclick="selectMethod('nagad')" class="w-1/2 border border-gray-700 bg-gray-800 p-4 rounded-xl cursor-pointer flex flex-col items-center justify-center gap-2 hover:bg-gray-700 transition">
+                        <span class="text-lg font-bold text-gray-200">Nagad</span>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-br from-gray-800 to-gray-900 border border-gray-700 p-4 rounded-xl text-center mb-6 shadow-inner">
+                    <p class="text-xs text-gray-400 mb-2">সেন্ড মানি করুন (<span id="methodName">bKash Personal</span>)</p>
+                    <div class="flex items-center justify-center gap-2 bg-black/30 p-2 rounded-lg border border-dashed border-gray-600 cursor-pointer active:scale-95 transition" onclick="navigator.clipboard.writeText(document.getElementById('modalPhone').innerText); alert('Number Copied!')">
+                        <span id="modalPhone" class="text-xl font-mono font-bold text-white tracking-widest select-all">Loading...</span>
+                        <span class="text-[10px] bg-gray-700 px-1.5 py-0.5 rounded text-gray-300">COPY</span>
+                    </div>
+                    <div class="mt-3 border-t border-gray-700 pt-2">
+                        <span class="text-xs text-gray-400">অ্যামাউন্ট: </span>
+                        <span class="text-xl font-bold text-yellow-400">৳<span id="modalPrice">...</span></span>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <input type="text" id="trx" placeholder="Transaction ID (TrxID)" class="w-full bg-gray-900 border border-gray-700 p-3.5 rounded-xl focus:border-yellow-500 outline-none text-center font-mono uppercase text-sm tracking-wider">
+                    <button onclick="confirmOrder()" id="confirmBtn" class="w-full bg-blue-600 hover:bg-blue-700 py-3.5 rounded-xl font-bold text-sm shadow-lg active:scale-95 transition">অর্ডার কনফার্ম করুন</button>
+                </div>
+            </div>
+
+            <!-- Step 3: Success Receipt -->
+            <div id="step3" class="hidden bg-white text-gray-900 p-0 min-h-[420px] flex flex-col">
+                <div class="bg-green-500 p-6 text-center text-white rounded-b-[2rem] shadow-lg relative overflow-hidden">
+                    <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center text-green-600 text-4xl mx-auto mb-2 shadow-xl font-bold animate-bounce">✓</div>
+                    <h2 class="text-xl font-bold">অভিনন্দন!</h2>
+                    <p class="opacity-90 text-sm">অর্ডার কনফার্ম হয়েছে</p>
+                </div>
+
+                <div class="p-6 flex-1 flex flex-col justify-center">
+                    <div class="bg-gray-50 p-5 rounded-xl border-2 border-dashed border-gray-300 relative mx-2">
+                        <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-gray-200 text-gray-600 px-3 py-0.5 text-[10px] font-bold rounded-full tracking-widest">RECEIPT</div>
+                        
+                        <div class="space-y-2.5 mt-2 text-sm">
+                            <div class="flex justify-between"><span class="text-gray-500">নাম:</span> <span class="font-bold text-gray-800" id="rec_name">...</span></div>
+                            <div class="flex justify-between"><span class="text-gray-500">মেথড:</span> <span class="font-bold text-gray-800" id="rec_method">bKash</span></div>
+                            <div class="flex justify-between"><span class="text-gray-500">TrxID:</span> <span class="font-bold text-blue-600 font-mono" id="rec_trx">...</span></div>
+                            <div class="border-t border-gray-300 pt-2 flex justify-between">
+                                <span class="font-bold text-gray-600">পেমেন্ট:</span>
+                                <span class="font-bold text-green-600">৳<span id="rec_price">...</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <p class="text-center text-xs text-gray-500 mt-5 mb-4 px-4">আমরা শীঘ্রই আপনার ইমেইল এবং হোয়াটসঅ্যাপে বইটি পাঠিয়ে দিব।</p>
+                    <button onclick="closeModal()" class="w-full bg-gray-900 text-white py-3.5 rounded-xl font-bold text-sm hover:bg-black transition active:scale-95">হোম পেজে যান</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase Logic -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.6.1/firebase-app.js";
+        import { getFirestore, collection, addDoc, doc, getDoc, getDocs, orderBy, query, serverTimestamp } from "https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore.js";
+
+        // 🔥 Firebase Config বসান 🔥
+        const firebaseConfig = {
+  apiKey: "AIzaSyCrJUNfA_nCq59DRqV3u0aDb6vuycDQEAA",
+  authDomain: "siam-book-shop.firebaseapp.com",
+  databaseURL: "https://siam-book-shop-default-rtdb.firebaseio.com",
+  projectId: "siam-book-shop",
+  storageBucket: "siam-book-shop.firebasestorage.app",
+  messagingSenderId: "808004313846",
+  appId: "1:808004313846:web:57e9458f23e57b4ef942d7",
+  measurementId: "G-93D24KPZVJ"
+};
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // Global Variables
+        let globalPhone = "...";
+        let selectedMethod = "bKash";
+
+        // Fixed Reviews
+        const fixedReviews = [
+            {n: "Sajid Hasan", m: "ভাই ১০ হাজার টাকা লস ছিল। এই বইয়ের স্ট্র্যাটেজি ফলো করে ২ দিনেই রিকভার করেছি।", r: 5},
+            {n: "Trading King", m: "Color Trading এ এত ভালো গাইডলাইন আগে দেখিনি। চার্ট প্যাটার্ন গুলা ১০০% কাজ করে।", r: 5},
+            {n: "Rina Akter", m: "প্রথম দিকে বিশ্বাস করিনি। কিন্তু পিডিএফ টা কিনে আমি অবাক। ৩ টা ট্রেড নিয়েছি ৩ টাই উইন।", r: 5},
+            {n: "Pro Trader Rahim", m: "বইয়ের মান অনুযায়ী দাম অনেক কম। যারা লসে আছেন চোখ বন্ধ করে নিতে পারেন।", r: 5},
+            {n: "Tarek Mahmud", m: "পেমেন্ট করার ২ মিনিটের মধ্যে বই পেয়েছি। ধন্যবাদ এডমিন ভাই।", r: 5},
+            {n: "Money Maker", m: "Best strategy book ever! Recovered 50k loss within a week.", r: 5}
+        ];
+
+        async function loadReviews() {
+            const list = document.getElementById("reviewsList");
+            list.innerHTML = "";
+            
+            fixedReviews.forEach(x => {
+                list.innerHTML += `
+                    <div class="glass p-3 rounded-xl border border-gray-800 flex gap-3">
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-green-500 to-blue-600 flex items-center justify-center font-bold text-xs shrink-0">${x.n.charAt(0)}</div>
+                        <div>
+                            <div class="flex items-center gap-2"><h4 class="font-bold text-sm text-gray-200">${x.n}</h4> <span class="text-[10px] bg-green-500 text-black px-1 rounded font-bold">Verified</span></div>
+                            <p class="text-xs text-gray-400 mt-1 leading-relaxed">${x.m}</p>
+                        </div>
+                    </div>`;
+            });
+
+            // Real Reviews
+            const q = query(collection(db, "reviews"), orderBy("time", "desc"));
+            const sn = await getDocs(q);
+            sn.forEach(d => {
+                const r = d.data();
+                list.innerHTML += `
+                    <div class="bg-gray-800/50 p-3 rounded-xl border border-gray-700/50 flex gap-3">
+                        <div class="w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center text-xs shrink-0 text-gray-300">${r.name.charAt(0)}</div>
+                        <div>
+                            <div class="flex items-center gap-2"><h4 class="font-bold text-sm text-gray-300">${r.name}</h4> <span class="text-xs text-yellow-500">★★★★★</span></div>
+                            <p class="text-xs text-gray-500 mt-1">${r.msg}</p>
+                        </div>
+                    </div>`;
+            });
+        }
+        loadReviews();
+
+        // Load Settings
+        async function loadSettings() {
+            const sn = await getDoc(doc(db, "settings", "config"));
+            if(sn.exists()){
+                const d = sn.data();
+                document.getElementById("displayPrice").innerText = d.price;
+                document.getElementById("modalPrice").innerText = d.price;
+                document.getElementById("rec_price").innerText = d.price;
+                const orig = d.originalPrice ? d.originalPrice : "500";
+                document.getElementById("displayOriginalPrice").innerText = orig;
+                
+                globalPhone = d.bkash;
+                document.getElementById("modalPhone").innerText = globalPhone;
+                
+                if(d.coverUrl) document.getElementById("heroBook").src = d.coverUrl;
+            }
+        }
+        loadSettings();
+
+        // Payment Method Selection Logic
+        window.selectMethod = (method) => {
+            const btnBkash = document.getElementById("btnBkash");
+            const btnNagad = document.getElementById("btnNagad");
+            const methodName = document.getElementById("methodName");
+            const modalPhone = document.getElementById("modalPhone");
+
+            if (method === 'bkash') {
+                selectedMethod = "bKash";
+                btnBkash.classList.add("method-active-bkash");
+                btnNagad.classList.remove("method-active-nagad");
+                methodName.innerText = "bKash Personal";
+                modalPhone.innerText = globalPhone;
+            } else {
+                selectedMethod = "Nagad";
+                btnNagad.classList.add("method-active-nagad");
+                btnBkash.classList.remove("method-active-bkash");
+                methodName.innerText = "Nagad Personal";
+                modalPhone.innerText = globalPhone;
+            }
+        }
+        window.selectMethod('bkash'); // Default
+
+        // Modal Logic
+        window.openModal = () => { document.getElementById("orderModal").classList.remove("hidden"); document.getElementById("step1").classList.remove("hidden"); document.getElementById("step2").classList.add("hidden"); document.getElementById("step3").classList.add("hidden"); }
+        window.closeModal = () => document.getElementById("orderModal").classList.add("hidden");
+        
+        window.goToStep2 = () => {
+            if(!document.getElementById("name").value || !document.getElementById("phone").value) return alert("তথ্য দিন");
+            document.getElementById("step1").classList.add("hidden"); document.getElementById("step2").classList.remove("hidden");
+        }
+        window.backToStep1 = () => { document.getElementById("step2").classList.add("hidden"); document.getElementById("step1").classList.remove("hidden"); }
+
+        // INSTANT ORDER LOGIC
+        window.confirmOrder = async () => {
+            const trx = document.getElementById("trx").value;
+            if(!trx) return alert("TrxID দিন");
+            
+            const name = document.getElementById("name").value;
+
+            // UI Update Immediately
+            document.getElementById("step2").classList.add("hidden");
+            document.getElementById("step3").classList.remove("hidden");
+            document.getElementById("rec_name").innerText = name;
+            document.getElementById("rec_trx").innerText = trx;
+            document.getElementById("rec_method").innerText = selectedMethod;
+            
+            confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
+
+            // Background Upload
+            try {
+                await addDoc(collection(db, "orders"), {
+                    name: name, email: document.getElementById("email").value,
+                    phone: document.getElementById("phone").value, trx: trx,
+                    method: selectedMethod, time: new Date().toLocaleString()
+                });
+            } catch(e) { console.log(e); }
+        }
+
+        // INSTANT REVIEW LOGIC
+        document.getElementById("publicReviewForm").addEventListener("submit", async(e)=>{
+            e.preventDefault();
+            const name = document.getElementById("r_name").value;
+            const msg = document.getElementById("r_msg").value;
+            const list = document.getElementById("reviewsList");
+
+            const newHTML = `
+                <div class="bg-gray-800/50 p-4 rounded-xl border border-gray-700/50 border-l-4 border-l-green-500 animate-pulse">
+                    <div class="flex gap-3 mb-2">
+                            <div class="w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center text-xs shrink-0">${name.charAt(0)}</div>
+                            <div>
+                            <h4 class="font-bold text-sm text-gray-400">${name}</h4>
+                            <div class="text-yellow-500 text-xs">★★★★★</div>
+                            </div>
+                    </div>
+                    <p class="text-gray-400 text-xs">${msg}</p>
+                </div>`;
+            list.insertAdjacentHTML('afterbegin', newHTML);
+            e.target.reset();
+
+            try {
+                await addDoc(collection(db, "reviews"), {
+                    name: name, msg: msg, rating: "5", time: serverTimestamp()
+                });
+            } catch(e) { console.log(e); }
+        });
+    </script>
+</body>
+</html>
